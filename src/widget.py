@@ -1,4 +1,4 @@
-from src.mascs import get_mask_card_number, get_mask_account
+from src.masks import get_mask_card_number, get_mask_account
 from datetime import datetime
 
 def mask_account_card(data_string:str) -> str:
