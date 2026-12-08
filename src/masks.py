@@ -1,5 +1,6 @@
 import re
 
+
 def get_mask_card_number(card_number: str) -> str:
     """
     Функция, которая принимает на вход номер карты и возвращает его маску
@@ -22,9 +23,6 @@ def get_mask_card_number(card_number: str) -> str:
             result += " "
             char_count = 0
     return result
-
-
-
 
 
 def get_mask_account(account_number: str) -> str:

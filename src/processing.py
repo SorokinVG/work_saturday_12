@@ -16,9 +16,7 @@ data: list[Transaction] = [
 ]
 
 
-def filter_by_state(
-    data_list: list[Transaction], state: str = "EXECUTED"
-) -> list[Transaction]:
+def filter_by_state(data_list: list[Transaction], state: str = "EXECUTED") -> list[Transaction]:
     """
     Фильтрует список словарей по значению ключа 'state'.
 
@@ -29,9 +27,7 @@ def filter_by_state(
     return [item for item in data_list if item.get("state") == state]
 
 
-def sort_by_date(
-    data_list: list[Transaction], reverse: bool = True
-) -> list[Transaction]:
+def sort_by_date(data_list: list[Transaction], reverse: bool = True) -> list[Transaction]:
     """
     Сортирует список словарей по значению ключа 'date'.
 
