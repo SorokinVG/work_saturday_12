@@ -1,3 +1,6 @@
+import re
+
+
 def get_mask_card_number(card_number: str) -> str:
     """
     Функция, которая принимает на вход номер карты и возвращает его маску
@@ -24,12 +27,33 @@ def get_mask_card_number(card_number: str) -> str:
 
 def get_mask_account(account_number: str) -> str:
     """
-    Функция, которая принимает на вход номер счета и возвращает его маску
-    :param account_number: строка
+    Принимает номер счёта и возвращает его маску в формате ``**XXXX``.
+
+    Из входной строки удаляются все нецифровые символы (пробелы, дефисы и т.п.).
+    Если после очистки остаётся меньше 4 цифр — возвращается пустая строка.
+
+    :param account_number: номер счёта (строка, может содержать разделители)
+    :return: маска вида ``**XXXX`` или ``""`` при недостатке цифр
+
+    Примеры:
+        >>> get_mask_account("12345678901234567890")
+        '**7890'
+        >>> get_mask_account("123")
+        ''
+        >>> get_mask_account("")
+        ''
     """
-    clean_number = account_number.replace(" ", "")
+    if not isinstance(account_number, str):
+        return ""
+
+    clean_number = re.sub(r"\D", "", account_number)
+
+    if len(clean_number) < 4:
+        return ""
+
     return f"**{clean_number[-4:]}"
 
 
 print(get_mask_card_number("7000792289606361"))
 print(get_mask_account("73654108430135874305"))
+print(get_mask_account("123"))
